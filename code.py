@@ -38,6 +38,7 @@ def process(image, label):
 
 train_ds = train_ds.map(process)
 validation_ds = validation_ds.map(process)
+#run
 
 from numpy import size
 model = Sequential()
@@ -56,7 +57,10 @@ model.add(Flatten())
 model.add(Dense(128, activation = 'relu'))
 model.add(Dense(64, activation = 'relu'))
 model.add(Dense(1, activation = 'sigmoid'))
+#run
 
 model.compile(optimizer = 'adam', loss = 'binary_crossentropy', metrics = ['accuracy'])
+#run
 
 history = model.fit(train_ds, epochs = 10, validation_data = validation_ds)
+#run
