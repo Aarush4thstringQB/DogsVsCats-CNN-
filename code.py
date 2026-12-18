@@ -17,3 +17,25 @@ from keras import sequential
 from keras layers import Conv2D, MaxPooling2D, Flatten, Dense
 #run
 
+train_ds = tf.keras.utils.image_dataset_from_directory(
+    directory='/content/train',
+    labels='inferred',
+    label_mode='int',
+    batch_size=32
+    image_size=(256, 256)
+)
+
+validation_ds=tf.keras.utils.image_dataset_from_directory(
+    directory='/content/test',
+    labels = 'inferred',
+    label_mode='int',
+    batch_size=32,
+    image_size=(256, 256)
+)
+def process(image, label):
+    image = tf.cast(image/255, tf.float32)
+    return image, label
+
+train_ds = train_ds.map(process)
+validation_ds = validation_ds.map(process)
+
